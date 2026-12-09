@@ -23,7 +23,7 @@ git switch -c add/first-device
 
 ### 2. 正常な観測を1件調べる
 
-最初の動作確認はPCのブラウザでできます。[測位ありの入力](s4s/tracker/v1/examples/tracker-fix.json)を開き、[S4Sのサンプル検証](https://s4s.tmu.ac/validator.html)に `topic` の値を「MQTTトピック」、`payload` の配列だけを「SenML JSON」として貼り、「検証する」を押します。「検証成功」と表示され、1サンプル、Entity ID `test-01` を確認できます。次に[未測位の例](s4s/tracker/v1/examples/tracker-no-fix.json)は成功し、[未測位なのに座標を含む例](s4s/tracker/v1/examples/invalid/no-fix-with-position.json)は拒否されることを確かめます。
+最初の動作確認はPCのブラウザでできます。以下は公式テンプレートの固定版にあるtestbenchの例です。[測位ありの入力](https://github.com/nii-ccrd/sinetstream-s2s-sport-template/blob/7de1e2e555d51034406fe535a4646bcb34926544/s4s/tracker/v1/examples/tracker-fix.json)を開き、[S4Sのサンプル検証](https://s4s.tmu.ac/validator.html)に `topic` の値を「MQTTトピック」、`payload` の配列だけを「SenML JSON」として貼り、「検証する」を押します。「検証成功」と表示され、1サンプル、Entity ID `test-01` を確認できます。次に[未測位の例](https://github.com/nii-ccrd/sinetstream-s2s-sport-template/blob/7de1e2e555d51034406fe535a4646bcb34926544/s4s/tracker/v1/examples/tracker-no-fix.json)は成功し、[未測位なのに座標を含む例](https://github.com/nii-ccrd/sinetstream-s2s-sport-template/blob/7de1e2e555d51034406fe535a4646bcb34926544/s4s/tracker/v1/examples/invalid/no-fix-with-position.json)は拒否されることを確かめます。
 
 この操作はブラウザ内の検証です。実装時は登録したDevice UUIDと現場のEntity IDでトピックを作り、同じ形式の配列を送ります。新設したProfileは公開前に手順4の固定版環境で検証します。
 
@@ -35,11 +35,11 @@ cloneしたディレクトリをコーディングAIで開きます。[AGENTS.md
 
 独自の読み取り部が必要なら、「I²Cの気圧センサーで気圧も測りたい。型番は手元の部品表にある。既知の気圧を与えて単位と変換をテストし、配布する端末コードまで作って」のように、追加したい観測と使える機材を伝えてください。
 
-| 作りたいもの | 最初に開くファイル | 実装の進め方 |
+| 作りたいもの | テンプレートの実例 | 実装の進め方 |
 | --- | --- | --- |
-| 既存のGPS・加速度トラッカーを競技に導入 | [Publisherの対応付け](s2s/publishers/tracker/v1/module.json) | Profileと項目・単位が合えば共用実装を参照する。 |
-| 新しいセンサーを載せた端末 | [観測項目と固定入力](s4s/tracker/v1/README.md) | 自分のProfileを決め、センサーの読み取り、変換、送信待ちキューを実装する。配布先はAGENTS.mdの「独自のPublisher Module」に従う。 |
-| 映像を送るカメラ端末 | [Camera Segmentの定義](s4s/camera-segment/v1/README.md) | Media SDKの撮影入力・時刻・保存先を設定し、固定映像でアップロードと再生を試す。 |
+| 既存のGPS・加速度トラッカーを競技に導入 | [Publisherの対応付け](https://github.com/nii-ccrd/sinetstream-s2s-sport-template/blob/7de1e2e555d51034406fe535a4646bcb34926544/s2s/publishers/tracker/v1/module.json) | Profileと項目・単位が合えば共用実装を参照する。 |
+| 新しいセンサーを載せた端末 | [観測項目と固定入力](https://github.com/nii-ccrd/sinetstream-s2s-sport-template/blob/7de1e2e555d51034406fe535a4646bcb34926544/s4s/tracker/v1/README.md) | 自分のProfileを決め、センサーの読み取り、変換、送信待ちキューを実装する。配布先はAGENTS.mdの「独自のPublisher Module」に従う。 |
+| 映像を送るカメラ端末 | [Camera Segmentの定義](https://github.com/nii-ccrd/sinetstream-s2s-sport-template/blob/7de1e2e555d51034406fe535a4646bcb34926544/s4s/camera-segment/v1/README.md) | Media SDKの撮影入力・時刻・保存先を設定し、固定映像でアップロードと再生を試す。 |
 
 ### 4. 変更を検証する
 
@@ -67,4 +67,4 @@ sh verify.sh
 
 `sport.json` の版に合う `vX.Y.Z` タグから、GitHub Actionsが試験用Releaseの `sport.zip` と `SHA256SUMS` を生成します。競技ReleaseをS4Sへ公開提案し、その定義をS2Sで採用して、対象インスタンスのPublisherを有効にします。[競技パッケージの採用手順](https://s2s.tmu.ac/sport-packages.html)
 
-対応するUSB端末では、Device Ownerがポータルの「USBでDeviceを導入」から機種・Profileを選択し、登録承認後に書き込みます。「登録済みのDevice」でMQTT認証時刻とDB保存時刻を確認し、対象Teamに共有したSessionのLiveとObservation Historyで同じ観測を開きます。[Device登録と配布](https://s2s.tmu.ac/registration.html#publisher-catalog) · [testbenchの導入・閲覧手順](docs/s2s/index.md)
+対応するUSB端末では、Device Ownerがポータルの「USBでDeviceを導入」から機種・Profileを選択し、登録承認後に書き込みます。「登録済みのDevice」でMQTT認証時刻とDB保存時刻を確認し、対象Teamに共有したSessionのLiveとObservation Historyで同じ観測を開きます。[Device登録と配布](https://s2s.tmu.ac/registration.html#publisher-catalog) · [この競技の導入・閲覧手順](docs/s2s/index.md)

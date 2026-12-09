@@ -6,7 +6,7 @@
 
 - 最初に `git status --short --branch`、[sport.json](sport.json)、対象のProfile、[既存の端末設定](s2s/publishers)、[試験対象](tests/scenarios.json)を読む。テンプレートから生成したリポジトリでは、利用者の既存の実装と変更を引き継ぐ。
 - 観測対象（選手・艇・機材など）、観測項目・単位・周期、対象機種・ファームウェア・センサー接続、許容する通信断と欠測、閲覧先を依頼から整理する。配線・計測レンジなど、実装を左右する不明点だけ質問する。機材が手元にない間は固定入力で取得・変換・送信待ち・再送を動かす。
-- たとえば「選手の位置と3軸加速度を5秒ごと」なら、まず [tracker/v1の契約](s4s/tracker/v1/README.md) と [module.json](s2s/publishers/tracker/v1/module.json) を照合する。対応機種で観測契約も同じなら共用実装の取得間隔を使う。異なる単位、6軸生値、カメラ映像が必要なら対応する別のProfileを選ぶか定義する。
+- 自身の競技の実装先は現在の `sport.json` が公開するProfileから決める。以下のtestbenchへのリンクはテンプレートの固定例である。たとえば「選手の位置と3軸加速度を5秒ごと」なら、まず [tracker/v1の契約](https://github.com/nii-ccrd/sinetstream-s2s-sport-template/blob/7de1e2e555d51034406fe535a4646bcb34926544/s4s/tracker/v1/README.md) と [module.json](https://github.com/nii-ccrd/sinetstream-s2s-sport-template/blob/7de1e2e555d51034406fe535a4646bcb34926544/s2s/publishers/tracker/v1/module.json) を照合する。対応機種で観測契約も同じなら共用実装の取得間隔を使う。異なる単位、6軸生値、カメラ映像が必要なら対応する別のProfileを選ぶか定義する。
 
 ## 2. 変更先を選ぶ
 
@@ -34,7 +34,7 @@
 
 ### カメラ端末を作る場合
 
-[Camera Segmentの例](s4s/camera-segment/v1/README.md)を読み、Linuxの標準撮影入力ならMedia SDKの `capture`・`upload`・`status` を使う。独自の撮影入力なら、確定したH.264/fMP4区間を `MediaWriter.submit_segment` に渡す。録画UUID、区間連番、取得開始UTC、長さ、フレーム数、投影法、時計の種類と誤差を保持する。SDKが署名付きHTTPSで原本を送り、Device WSSで通知し、S2Sの保存状態を照合する。取得と再送を並行できるローカルスプールを確保し、固定映像で再送後の区間数・再生を確認する。[映像の取り込みとClip](https://s2s.tmu.ac/video.html) · [Media SDK（固定版・基盤へのアクセスが必要）](https://github.com/nii-ccrd/sinetstream-s2s/tree/6f3ba22d468c7f3ee0b48e3f3271d3fd57f852f4/packages/media-python)
+[Camera Segmentの例](https://github.com/nii-ccrd/sinetstream-s2s-sport-template/blob/7de1e2e555d51034406fe535a4646bcb34926544/s4s/camera-segment/v1/README.md)を読み、Linuxの標準撮影入力ならMedia SDKの `capture`・`upload`・`status` を使う。独自の撮影入力なら、確定したH.264/fMP4区間を `MediaWriter.submit_segment` に渡す。録画UUID、区間連番、取得開始UTC、長さ、フレーム数、投影法、時計の種類と誤差を保持する。SDKが署名付きHTTPSで原本を送り、Device WSSで通知し、S2Sの保存状態を照合する。取得と再送を並行できるローカルスプールを確保し、固定映像で再送後の区間数・再生を確認する。[映像の取り込みとClip](https://s2s.tmu.ac/video.html) · [Media SDK（固定版・基盤へのアクセスが必要）](https://github.com/nii-ccrd/sinetstream-s2s/tree/6f3ba22d468c7f3ee0b48e3f3271d3fd57f852f4/packages/media-python)
 
 ## 3. センサー端末の送信契約
 
@@ -46,7 +46,7 @@
 
 ### 実装例　取得した1件を送信待ちに渡す
 
-次は `tracker/v1` と同じ契約に対する変換関数です。呼び出し側が取得時のProfile・識別子・UTCと、すでに `m/s2` に換算した本体軸の加速度を渡します。戻り値の組をそのままキューに保存すれば、無線やセンサーをつながずに出力を[測位あり](s4s/tracker/v1/examples/tracker-fix.json)・[未測位](s4s/tracker/v1/examples/tracker-no-fix.json)の固定入力と照合できます。
+次は `tracker/v1` と同じ契約に対する変換関数です。呼び出し側が取得時のProfile・識別子・UTCと、すでに `m/s2` に換算した本体軸の加速度を渡します。戻り値の組をそのままキューに保存すれば、無線やセンサーをつながずに出力を[測位あり](https://github.com/nii-ccrd/sinetstream-s2s-sport-template/blob/7de1e2e555d51034406fe535a4646bcb34926544/s4s/tracker/v1/examples/tracker-fix.json)・[未測位](https://github.com/nii-ccrd/sinetstream-s2s-sport-template/blob/7de1e2e555d51034406fe535a4646bcb34926544/s4s/tracker/v1/examples/tracker-no-fix.json)の固定入力と照合できます。
 
 ```python
 def tracker_sample(profile, device_id, entity_id, boot_id, seq, utc_s, accel_ms2, position):
