@@ -44,6 +44,28 @@
 - **秘密情報**　Wi-Fiのパスワード、Device資格情報、署名付きURLはローカル設定に限定し、コード・ログ・試験入力・Releaseに含めない。[S2Sの認可](https://s2s.tmu.ac/access.html)
 - **切断、再起動、更新**　取得時点のTopic・payloadを対で保存する。再送では時刻、Entity ID、`(device-id, boot_id, seq)` と値を引き継ぐ。S2Sの観測取り込み経路はDB保存または同一観測の確認後にPUBACKを返す。確認が返るまでキューに残し、応答喪失時は同じ観測を再送する。書き込み途中・容量上限を扱い、未確認データの保護と欠測件数を試す。取得周期を保証する場合は再接続や保存確認待ちの間も取得を進める。互換更新でUUID・資格情報・設定・未送信キューを引き継ぐ。[受信と保存](https://s2s.tmu.ac/data.html) · [端末の更新](https://s2s.tmu.ac/registration.html#device-update)
 
+### 実装例　取得した1件を送信待ちに渡す
+
+次は `tracker/v1` と同じ契約に対する変換関数です。呼び出し側が取得時のProfile・識別子・UTCと、すでに `m/s2` に換算した本体軸の加速度を渡します。戻り値の組をそのままキューに保存すれば、無線やセンサーをつながずに出力を[測位あり](s4s/tracker/v1/examples/tracker-fix.json)・[未測位](s4s/tracker/v1/examples/tracker-no-fix.json)の固定入力と照合できます。
+
+```python
+def tracker_sample(profile, device_id, entity_id, boot_id, seq, utc_s, accel_ms2, position):
+    topic = "s4s/v1/%s/%s/%s/periodic" % (profile, device_id, entity_id)
+    records = [
+        {"bt": utc_s, "n": "meta/boot_id", "vs": boot_id},
+        {"n": "meta/seq", "u": "count", "v": seq},
+        {"n": "gps/fix", "v": int(position is not None)},
+    ]
+    if position is not None:
+        lat, lon = position
+        records.extend([{"n": "gps/lat", "u": "lat", "v": lat},
+                        {"n": "gps/lon", "u": "lon", "v": lon}])
+    ax, ay, az = accel_ms2
+    for name, value in (("imu/ax", ax), ("imu/ay", ay), ("imu/az", az)):
+        records.append({"n": name, "u": "m/s2", "v": value})
+    return topic, records
+```
+
 ## 4. レビュー時に確かめること
 
 各項目は「入力 → 期待結果」で判定し、結果を再現するコマンドか試験記録を添える。端末種別に該当する行を使う。
