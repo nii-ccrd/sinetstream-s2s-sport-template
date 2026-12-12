@@ -41,6 +41,8 @@ for detector in (None, jump):
             rec.poll()
             assert not store.ready()
         rec.stop()
+        assert not store.status()["unsaved"] and store.pending()
+        assert not client.received
         for _ in range(20):
             rec.poll()
             if not store.pending():
@@ -49,4 +51,4 @@ for detector in (None, jump):
         expected = list(range(20,61) if detector else range(100))
         assert client.received == expected and not store.pending()
         assert rec.excluded == 100 - len(expected) and not store.dropped
-        print('saved', store.confirmed, 'excluded', rec.excluded, 'dropped', store.dropped)
+        print('confirmed', store.confirmed, 'excluded', rec.excluded, 'dropped', store.dropped)

@@ -1,10 +1,10 @@
 {
+  "commit": "929faa6de0cfd1f78a7841ab3ee724c9b47644db",
   "repository": "nii-ccrd/sinetstream-s2s",
-  "commit": "4f0d20eeae7d33b6c33301ef7d89e664c96d74a4",
   "sha256": {
     "motion_batch.py": "9f8e9c644bface892ccec075b68540b1290e1682d60d173672cc92543dca68db",
     "motion_queue.py": "c05582de9d046fc713155c0bdef43da7573cc6b9d32825441899fc1fec9ff951",
-    "s2s_device.py": "555d3663071b3b093aa814cb223dbbe786b88ed42be41f048445656a093acc2d"
+    "s2s_device.py": "e83efe22b17b182ac16af9c7e9a6e6ed897d65d2912df63521ec959ecb3aab3f"
   },
-  "version": "0.1.0-dev"
+  "version": "0.2.0-dev"
 }

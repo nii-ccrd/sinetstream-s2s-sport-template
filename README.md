@@ -41,7 +41,7 @@ cloneしたディレクトリをコーディングAIで開きます。[AGENTS.md
 | 新しいセンサーを載せた端末 | [観測項目と固定入力](https://github.com/nii-ccrd/sinetstream-s2s-sport-template/blob/7de1e2e555d51034406fe535a4646bcb34926544/s4s/tracker/v1/README.md) | 自分のProfileを決め、センサーの読み取り、変換、送信待ちキューを実装する。配布先はAGENTS.mdの「独自のPublisher Module」に従う。 |
 | 映像を送るカメラ端末 | [Camera Segmentの定義](https://github.com/nii-ccrd/sinetstream-s2s-sport-template/blob/7de1e2e555d51034406fe535a4646bcb34926544/s4s/camera-segment/v1/README.md) | Media SDKの撮影入力・時刻・保存先を設定し、固定映像でアップロードと再生を試す。 |
 
-#### MicroPythonで全件保存と区間保存を試す
+#### MicroPythonで全件送信と区間送信を試す
 
 [Device SDKの固定版](examples/device-sdk/sdk.lock.json) と [実行例](examples/device-sdk/record.py) を使います。SDKはS2Sが管理し、Sport側にイベントの検知条件を書きます。この開発版は該当コミットを含むS2Sのチェックアウトが必要です。公開テンプレート単独で行う検査は次節を参照してください。
 
@@ -54,7 +54,7 @@ python3 -B examples/device-sdk/record.py "$tmp/kit"
 git -C ../sinetstream-s2s worktree remove "$tmp/source"
 ```
 
-SDKのSHA-256を確認し、100件の6軸模擬入力を処理します。既定の保存対象では100件、踏切を連番30・着地を50と仮定し前後100 msを含める例では連番20〜60の41件が残ります。どちらも破棄は0件です。送信先は模擬クライアントです。実際のジャンプ検知、SDのマウント、MQTTへの接続はSportの機材・構成に合わせます。通常の3軸版のProfileや既存配布物は変更しません。
+SDKのSHA-256を確認し、100件の6軸模擬入力を処理します。どちらの例も100件すべてを一時ディレクトリに記録します。既定では100件を送信します。踏切を連番30、着地を50と仮定して前後100 msを含める例では、連番20〜60の41件を送信し、59件を区間外として除外します。選択した観測の保存確認が済んだファイルを削除します。キューの破棄はどちらも0件です。送信先は模擬クライアントです。実際のジャンプ検知、SDのマウント、MQTTへの接続はSportの機材・構成に合わせます。通常の3軸版のProfileや既存配布物は変更しません。
 
 ### 4. 変更を検証する
 
