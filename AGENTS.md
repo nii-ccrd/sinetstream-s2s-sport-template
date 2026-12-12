@@ -66,6 +66,10 @@ def tracker_sample(profile, device_id, entity_id, boot_id, seq, utc_s, accel_ms2
     return topic, records
 ```
 
+### MicroPython Device SDKを使う場合
+
+[全件・区間送信の例](examples/device-sdk/record.py) と [SDKの固定値](examples/device-sdk/sdk.lock.json) を参照する。録画用のMedia SDKとは独立している。SDKを変更する場合はS2S側で行い、Sport側は検出器、計測の開始・停止、送信の許可条件を持つ。Wi-Fi接続だけで計測を停止しない。全件をSDに記録し、送信時に区間を選ぶ。検出器なしでは全件を送信する。検出器を指定してイベントなしの場合は0件となる。判定による除外、FIFO欠測、キュー破棄を別々に確認する。SDKの更新時は固定コミットと3ファイルのハッシュを更新し、配布する場合は新しいModule Releaseに含める。SINETStream経路はv3を指定し、既存の生SenML JSON経路とは受信設定を分ける。
+
 ## 4. レビュー時に確かめること
 
 各項目は「入力 → 期待結果」で判定し、結果を再現するコマンドか試験記録を添える。端末種別に該当する行を使う。
