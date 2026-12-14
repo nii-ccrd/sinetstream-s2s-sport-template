@@ -83,3 +83,7 @@ sh verify.sh
 `sport.json` の版に合う `vX.Y.Z` タグから、GitHub Actionsが試験用Releaseの `sport.zip` と `SHA256SUMS` を生成します。競技ReleaseをS4Sへ公開提案し、その定義をS2Sで採用して、対象インスタンスのPublisherを有効にします。[競技パッケージの採用手順](https://s2s.tmu.ac/sport-packages.html)
 
 対応するUSB端末では、Device Ownerがポータルの「USBでDeviceを導入」から機種・Profileを選択し、登録承認後に書き込みます。「登録済みのDevice」でMQTT認証時刻とDB保存時刻を確認し、対象Teamに共有したSessionのLiveとObservation Historyで同じ観測を開きます。[Device登録と配布](https://s2s.tmu.ac/registration.html#publisher-catalog) · [この競技の導入・閲覧手順](docs/s2s/index.md)
+
+### 6. 競技用のDashboardを作る
+
+[Subscriber SDKの最小例](examples/subscriber/README.md)で、測位・未測位・6軸IMUの固定入力から、選手別の波形と軌跡を表示できます。表示項目と単位は [dashboard.json](s2s/subscribers/tracker-dashboard/v1/dashboard.json) にまとめます。利用先でSDKが有効なら、同じ部品を使って認可済みのLive・履歴を開き、競技独自のイベントを追加できます。
