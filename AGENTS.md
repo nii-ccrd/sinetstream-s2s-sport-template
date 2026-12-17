@@ -83,3 +83,7 @@ def tracker_sample(profile, device_id, entity_id, boot_id, seq, utc_s, accel_ms2
 | 実機固有の動作 | 機種、ファーム版、配線、取得周期・試験時間・件数・欠測、センサー単位や時刻の基準を記録。カメラでは再生した原本の時刻範囲・フレーム数も照合。 |
 
 [READMEの公開検査と隔離結合試験](README.md#4-変更を検証する)を使う。`tests/scenarios.json` は試験内容の宣言なので、独自の読み取り・再送については実行可能な端末テストを添える。PRには変更したProfile・Module・対象機種、実行コマンドと結果、依存する上流変更、実機確認済みの項目と未確認の条件を記す。[S2Sの受入確認](https://s2s.tmu.ac/verification.html) · [testbenchの実機試験記録](https://s2s.tmu.ac/testbench.html)
+
+## Subscriberを作るとき
+
+[固定入力と最小例](examples/subscriber/README.md)から始め、競技固有の演算は競技側、WSS・履歴・認可・動画・時間軸は利用先のSubscriber SDKへ置く。`dashboard.json` のAudience・対応入力・軸と単位を明示し、未測位や単位違いの例を表示してレビューする。観戦には公開済みの項目のみを使う。`view` のクエリや部品の非表示だけで認可しない。TeamやSessionを切り替えたら以前の購読と動画を破棄する。外部スクリプトや固定のS2Sホスト名に依存しない。
